@@ -1,0 +1,28 @@
+name: Simple CI/CD
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: |
+          echo "Files in repository:"
+          ls -la
+          find . -maxdepth 2 -type f
+
+      - name: Read README
+        run: |
+          echo "README content:"
+          cat README.md || echo "No README.md found"
+
+      - name: Run CI
+        run: |
+          echo "Hello! A commit was pushed."
+          echo "Running some CI stuff..."
